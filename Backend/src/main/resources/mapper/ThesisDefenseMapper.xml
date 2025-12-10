@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityu.hk.sard.dao.ThesisDefenseDao">
+
+    <update id="fileUpload" timeout="10">
+        update thesis_defense
+        <set>
+            <if test="type != null">
+                ${type} = #{url},
+            </if>
+        </set>
+        where defense_id = #{defense_id}
+    </update>
+
+    <select id="fileDownload" timeout="10" resultType="String">
+        select ${type} FROM thesis_defense WHERE defense_id = #{id}
+    </select>
+
+    <select id="findDefenseByThesisId" resultMap="ThesisDefensePO">
+        select * from thesis_defense where thesis_id = #{thesisId}
+    </select>
+
+    <update id = "saveInformation" parameterType="com.cityu.hk.sard.model.po.ThesisDefensePO">
+        update thesis_defense
+        <set>
+            <if test="conclusion != null"> `conclusion`  = #{conclusion},</if>
+            <if test="resolution != null"> `resolution`  = #{resolution},</if>
+            <if test="defenseRemarks != null"> `defense_remarks`  = #{defenseRemarks},</if>
+            <if test="review != null"> `review`  = #{review},</if>
+        </set>
+        where defense_id  = #{defenseId}
+    </update>
+
+    <select id="findDefenseThesisByTeacherId" resultMap="ThesisDefensePO">
+        select * from thesis_defense where secretary=#{teacherId}
+    </select>
+
+    <select id="findDefenseThesisByTeacher1Id" resultMap="ThesisDefensePO">
+        select * from thesis_defense where teacher_1=#{teacherId}
+    </select>
+
+    <select id="findDefenseThesisByTeacher2Id" resultMap="ThesisDefensePO">
+        select * from thesis_defense where teacher_2=#{teacherId}
+    </select>
+
+    <select id="findDefenseThesisByTeacher3Id" resultMap="ThesisDefensePO">
+        select * from thesis_defense where teacher_3=#{teacherId}
+    </select>
+
+    <select id="findDefenseByDefenseId" resultMap="ThesisDefensePO">
+        select * from thesis_defense where defense_id=#{defenseId}
+    </select>
+
+    <select id="findLatestDefenseTimeByThesisId" resultType="Date">
+        select date from thesis_defense where thesis_id=#{thesisId} ORDER BY date DESC LIMIT 1
+    </select>
+
+    <select id="findReviewByThesisId" resultType="String">
+        select review from thesis_defense where thesis_id=#{thesisId} ORDER BY date DESC LIMIT 1
+    </select>
+
+    <insert id="assignDefense">
+        insert into thesis_defense value(null,#{thesis},#{secretaryId},#{teacherId1},#{teacherId2},#{teacherId3},null,null,null,null,null,#{place},#{deadline},null)
+    </insert>
+
+    <delete id="deleteDefense">
+        delete from thesis_defense where defense_id=#{defenseId}
+    </delete>
+
+    <update id="changeStatueToFinishDefense">
+        update thesis set status="通过答辩" where thesis_id =#{thesisId}
+    </update>
+
+    <update id="changeStatueToFinishDraft">
+        update thesis set status="完成初稿" where thesis_id =#{thesisId}
+    </update>
+
+    <!-- 结果映射配置 -->
+    <resultMap id="ThesisDefensePO" type="com.cityu.hk.sard.model.po.ThesisDefensePO">
+        <id column="defense_id" property="defenseId" />
+        <result column="thesis_id" property="thesisId" />
+        <result column="secretary" property="secretary" />
+        <result column="teacher_1" property="teacher1" />
+        <result column="teacher_2" property="teacher2" />
+        <result column="teacher_3" property="teacher3" />
+        <result column="conclusion" property="conclusion" />
+        <result column="resolution" property="resolution" />
+        <result column="defense_remarks" property="defenseRemarks" />
+        <result column="defense_url" property="defenseUrl" />
+        <result column="resolution_url" property="resolutionUrl" />
+        <result column="place" property="place" />
+        <result column="date" property="date" javaType="java.util.Date" />
+        <result column="review" property="review" />
+    </resultMap>
+
+</mapper>

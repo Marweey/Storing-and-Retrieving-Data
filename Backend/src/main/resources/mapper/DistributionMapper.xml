@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityu.hk.sard.dao.DistributionDao">
+
+    <select id="getStudentIdByTeacherId" resultType="String">
+        select student_id from distribution where teacher_id = #{teacherId}
+    </select>
+
+    <select id="getTeacherIdByStudentId" resultType="String">
+        select teacher_id from distribution where student_id = #{studentId}
+    </select>
+
+    <insert id="submitAssignment">
+        insert into distribution value(#{teacherId}, #{studentId})
+    </insert>
+
+    <delete id="deleteAssignment">
+        delete from distribution where student_id=#{studentId} and teacher_id = #{teacherId}
+    </delete>
+
+    <!-- 结果映射配置 -->
+    <resultMap id="AccountPO" type="com.cityu.hk.sard.model.po.AccountPO">
+        <id column="account" property="account" />
+        <result column="password" property="password" />
+        <result column="name" property="name" />
+        <result column="power" property="power" />
+    </resultMap>
+
+</mapper>

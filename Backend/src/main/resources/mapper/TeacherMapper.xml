@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityu.hk.sard.dao.TeacherDao">
+
+    <select id="findOneById" resultMap="TeacherPO">
+        select * from teachers where teacher_id =#{teacherId}
+    </select>
+    <update id="updatePhoneByTeacherId">
+        update teachers set phone=#{phone} where teacher_id =#{teacherId}
+    </update>
+    <update id="updateEmailByTeacherId">
+        update teachers set email=#{email} where teacher_id =#{teacherId}
+    </update>
+    <select id="getInternalTeachers" resultMap="TeacherPO">
+        select * from teachers where category='校内'
+    </select>
+    <select id="getExternalTeachers" resultMap="TeacherPO">
+        select * from teachers where category='校外'
+    </select>
+    <insert id="insertTeacherPO" parameterType="com.cityu.hk.sard.model.po.TeacherPO">
+        insert into teachers values(
+                                       #{teacherId},
+                                       #{teacherName},
+                                       #{phone},
+                                       #{officePhone},
+                                       #{email},
+                                       #{title},
+                                       #{education},
+                                       #{category}
+                                   )
+    </insert>
+
+    <select id="getTeacherNameById" resultType="String">
+        select teacher_name from teachers where teacher_id =#{teacherId}
+    </select>
+
+    <select id="getAllTeacher" resultMap="TeacherPO">
+        select * from teachers
+    </select>
+
+    <delete id="finishDelete" parameterType="string">
+        delete from thesis where thesis_id = #{thesisId}
+    </delete>
+
+    <!-- 结果映射配置 -->
+    <resultMap id="TeacherPO" type="com.cityu.hk.sard.model.po.TeacherPO">
+        <id column="teacher_id" property="teacherId" />
+        <result column="teacher_name" property="teacherName" />
+        <result column="phone" property="phone" />
+        <result column="office_phone" property="officePhone" />
+        <result column="email" property="email" />
+        <result column="title" property="title" />
+        <result column="education" property="education" />
+        <result column="category" property="category" />
+    </resultMap>
+
+</mapper>

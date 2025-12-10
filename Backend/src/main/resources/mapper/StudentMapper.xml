@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cityu.hk.sard.dao.StudentDao">
+
+    <select id="findOneById" resultMap="StudentPO">
+        select * from students where student_id =#{studentId}
+    </select>
+    <insert id="insertStudentPO" parameterType="com.cityu.hk.sard.model.po.StudentPO">
+        insert into students values(
+                                    #{studentId},
+                                    #{studentName},
+                                    #{grade},
+                                    #{phone},
+                                    #{officePhone},
+                                    #{homePhone},
+                                    #{emergencyContactName},
+                                    #{emergencyContactPhone},
+                                    #{email1},
+                                    #{email2},
+                                    #{company},
+                                    #{position},
+                                    #{excellentCourses},
+                                    #{goodCourses},
+                                    #{fairCourses},
+                                    #{passCourses},
+                                    #{distribute}
+                                   )
+    </insert>
+
+    <select id="getStudentNameById" resultType="String">
+        select student_name from students where student_id =#{studentId}
+    </select>
+
+    <select id="getAllStudent" resultMap="StudentPO">
+        select * from students
+    </select>
+
+    <update id="updateDistribution">
+        update students set distribute=#{distribute} where student_id =#{studentId}
+    </update>
+
+    <update id="finishDraft">
+        update thesis set status="完成初稿" where thesis_id =#{thesisId}
+    </update>
+    <resultMap id="StudentPO" type="com.cityu.hk.sard.model.po.StudentPO">
+        <id column="student_id" property="studentId" />
+        <result column="student_name" property="studentName" />
+        <result column="class" property="grade" />
+        <result column="phone" property="phone" />
+        <result column="office_phone" property="officePhone" />
+        <result column="home_phone" property="homePhone" />
+        <result column="emergency_contact_name" property="emergencyContactName" />
+        <result column="emergency_contact_phone" property="emergencyContactPhone" />
+        <result column="email_1" property="email1" />
+        <result column="email_2" property="email2" />
+        <result column="company" property="company" />
+        <result column="position" property="position" />
+        <result column="excellent_courses" property="excellentCourses" />
+        <result column="good_courses" property="goodCourses" />
+        <result column="fair_courses" property="fairCourses" />
+        <result column="pass_courses" property="passCourses" />
+        <result column="distribute" property="distribute" />
+    </resultMap>
+</mapper>
