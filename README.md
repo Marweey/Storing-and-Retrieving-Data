@@ -73,3 +73,7 @@ It contains all the SQL statements you need to initial the database.
 ### meeting minutes.md
 
 It records the meeting minutes during the project.
+
+### Campus Activity Review Management System-report.pdf
+
+Final report.
